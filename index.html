@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance CRM Prototype</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0d0d1f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: rgba(102, 126, 234, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .icon-login {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .icon-sales {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .icon-manager {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .icon-accountant {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .icon-cs {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .icon-marketing {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .icon-admin {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+        }
+
+        .icon-customers {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .icon-products {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .icon-orders {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .icon-campaigns {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .icon-reports {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .icon-visits {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Finance CRM</h1>
+        <p class="subtitle">UI/UX Prototype</p>
+
+        <div class="section">
+            <div class="section-title">🔐 Authentication</div>
+            <div class="links">
+                <a href="prototype/login.html">
+                    <span class="icon icon-login">🔑</span>
+                    <span>Login</span>
+                </a>
+                <a href="prototype/register.html">
+                    <span class="icon icon-login">📝</span>
+                    <span>Register</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📊 Role Dashboards</div>
+            <div class="links">
+                <a href="prototype/dashboard-sales-rep.html">
+                    <span class="icon icon-sales">💼</span>
+                    <span>Sales Rep</span>
+                </a>
+                <a href="prototype/dashboard-sales-manager.html">
+                    <span class="icon icon-manager">👔</span>
+                    <span>Sales Manager</span>
+                </a>
+                <a href="prototype/dashboard-accountant.html">
+                    <span class="icon icon-accountant">📈</span>
+                    <span>Accountant</span>
+                </a>
+                <a href="prototype/dashboard-customer-service.html">
+                    <span class="icon icon-cs">🎧</span>
+                    <span>Customer Service</span>
+                </a>
+                <a href="prototype/dashboard-marketing.html">
+                    <span class="icon icon-marketing">📣</span>
+                    <span>Marketing</span>
+                </a>
+                <a href="prototype/dashboard-admin.html">
+                    <span class="icon icon-admin">⚙️</span>
+                    <span>Admin</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📁 Core Modules</div>
+            <div class="links">
+                <a href="prototype/customers.html">
+                    <span class="icon icon-customers">👥</span>
+                    <span>Customers</span>
+                </a>
+                <a href="prototype/products.html">
+                    <span class="icon icon-products">📦</span>
+                    <span>Products</span>
+                </a>
+                <a href="prototype/orders.html">
+                    <span class="icon icon-orders">🛒</span>
+                    <span>Orders</span>
+                </a>
+                <a href="prototype/campaigns.html">
+                    <span class="icon icon-campaigns">🎯</span>
+                    <span>Campaigns</span>
+                </a>
+                <a href="prototype/reports.html">
+                    <span class="icon icon-reports">📊</span>
+                    <span>Reports</span>
+                </a>
+                <a href="prototype/visits.html">
+                    <span class="icon icon-visits">🗓️</span>
+                    <span>Visits</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
