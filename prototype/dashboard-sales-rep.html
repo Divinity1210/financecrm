@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>Dashboard - Sales Rep | TradeCRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">T</div>
+                <span class="sidebar-logo-text">TradeCRM</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard-sales-rep.html" class="nav-item active">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                            </svg></span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="customers.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg></span>
+                        <span>Customers</span>
+                    </a>
+                    <a href="visits.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg></span>
+                        <span>My Visits</span>
+                        <span class="nav-item-badge">3</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Sales</div>
+                    <a href="orders.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                            </svg></span>
+                        <span>Orders</span>
+                    </a>
+                    <a href="products.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg></span>
+                        <span>Products</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">AJ</div>
+                    <div class="user-info">
+                        <div class="user-name">Alex Johnson</div>
+                        <div class="user-role">Sales Representative</div>
+                    </div>
+                    <button class="btn btn-ghost btn-icon" onclick="window.location.href='login.html'" title="Logout">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="flex items-center gap-4">
+                    <button class="btn btn-ghost btn-icon" id="menuToggle" onclick="toggleSidebar()">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <div>
+                        <h1 style="font-size: 1.25rem; font-weight: 600;">Good morning, Alex! 👋</h1>
+                        <p class="text-sm text-muted">Tuesday, January 14, 2026</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="search-box" style="display: none;">
+                        <span class="search-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                                height="20">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg></span>
+                        <input type="text" class="form-input" placeholder="Search...">
+                        <span class="shortcut">⌘K</span>
+                    </div>
+
+                    <div class="notification-bell">
+                        <button class="btn btn-ghost btn-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                            </svg>
+                        </button>
+                        <span class="notification-badge">5</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Stats Grid -->
+                <div class="grid grid-4 mb-6">
+                    <div class="stat-card animate-slide-up" style="animation-delay: 0ms;">
+                        <div class="stat-icon primary">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Visits This Week</div>
+                        <div class="stat-change positive">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            +20% vs last week
+                        </div>
+                    </div>
+
+                    <div class="stat-card animate-slide-up" style="animation-delay: 50ms;">
+                        <div class="stat-icon success">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                            </svg>
+                        </div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Orders Created</div>
+                        <div class="stat-change positive">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            +15% conversion
+                        </div>
+                    </div>
+
+                    <div class="stat-card animate-slide-up" style="animation-delay: 100ms;">
+                        <div class="stat-icon warning">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="stat-value">$28,450</div>
+                        <div class="stat-label">Sales This Month</div>
+                        <div class="stat-change positive">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            82% of target
+                        </div>
+                    </div>
+
+                    <div class="stat-card animate-slide-up" style="animation-delay: 150ms;">
+                        <div class="stat-icon info">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div class="stat-value">45</div>
+                        <div class="stat-label">Active Customers</div>
+                        <div class="stat-change positive">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16" height="16">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            +3 new this week
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Grid -->
+                <div class="grid" style="grid-template-columns: 2fr 1fr; gap: var(--space-6);">
+                    <!-- Left Column -->
+                    <div>
+                        <!-- Today's Visits -->
+                        <div class="card mb-6">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Today's Visits</h3>
+                                    <p class="card-description">3 scheduled visits for today</p>
+                                </div>
+                                <button class="btn btn-primary">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 4v16m8-8H4" />
+                                    </svg>
+                                    New Visit
+                                </button>
+                            </div>
+
+                            <div class="flex flex-col gap-3">
+                                <!-- Visit Card 1 -->
+                                <div
+                                    style="background: var(--bg-tertiary); border-radius: var(--radius-lg); padding: var(--space-4); border-left: 4px solid var(--accent-emerald);">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center gap-3">
+                                            <div class="avatar" style="background: var(--gradient-success);">AT</div>
+                                            <div>
+                                                <div class="font-semibold">Acme Trading Co.</div>
+                                                <div class="text-sm text-muted">123 Business Ave, Downtown</div>
+                                            </div>
+                                        </div>
+                                        <span class="badge badge-success">Completed</span>
+                                    </div>
+                                    <div class="flex items-center gap-4 text-sm text-secondary">
+                                        <span class="flex items-center gap-1">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            9:00 AM - 10:30 AM
+                                        </span>
+                                        <span class="flex items-center gap-1">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            Order: $4,500
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Visit Card 2 -->
+                                <div
+                                    style="background: var(--bg-tertiary); border-radius: var(--radius-lg); padding: var(--space-4); border-left: 4px solid var(--primary-500);">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center gap-3">
+                                            <div class="avatar" style="background: var(--gradient-primary);">BR</div>
+                                            <div>
+                                                <div class="font-semibold">Best Retail Ltd.</div>
+                                                <div class="text-sm text-muted">456 Commerce St, Midtown</div>
+                                            </div>
+                                        </div>
+                                        <span class="badge badge-primary">In Progress</span>
+                                    </div>
+                                    <div class="flex items-center gap-4 text-sm text-secondary">
+                                        <span class="flex items-center gap-1">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            2:00 PM - 3:00 PM
+                                        </span>
+                                        <span>Product demo scheduled</span>
+                                    </div>
+                                    <div class="flex gap-2 mt-3">
+                                        <button class="btn btn-sm btn-primary">Check In</button>
+                                        <button class="btn btn-sm btn-secondary">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="14"
+                                                height="14">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                            </svg>
+                                            Call
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                                <path
+                                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                            </svg>
+                                            WhatsApp
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Visit Card 3 -->
+                                <div
+                                    style="background: var(--bg-tertiary); border-radius: var(--radius-lg); padding: var(--space-4); border-left: 4px solid var(--text-muted);">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center gap-3">
+                                            <div class="avatar"
+                                                style="background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);">
+                                                CS</div>
+                                            <div>
+                                                <div class="font-semibold">City Supplies</div>
+                                                <div class="text-sm text-muted">789 Industrial Blvd</div>
+                                            </div>
+                                        </div>
+                                        <span class="badge badge-warning">Upcoming</span>
+                                    </div>
+                                    <div class="flex items-center gap-4 text-sm text-secondary">
+                                        <span class="flex items-center gap-1">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            4:30 PM - 5:30 PM
+                                        </span>
+                                        <span>Follow-up on pending order</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Orders -->
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Recent Orders</h3>
+                                    <p class="card-description">Your latest order submissions</p>
+                                </div>
+                                <a href="orders.html" class="btn btn-secondary btn-sm">View All</a>
+                            </div>
+
+                            <div class="table-container"
+                                style="background: transparent; border: none; border-radius: 0;">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><a href="#" style="color: var(--primary-400);">ORD-001</a></td>
+                                            <td>Acme Trading Co.</td>
+                                            <td>12</td>
+                                            <td>$4,500</td>
+                                            <td><span class="badge badge-warning">Pending</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><a href="#" style="color: var(--primary-400);">ORD-002</a></td>
+                                            <td>Best Retail Ltd.</td>
+                                            <td>8</td>
+                                            <td>$2,800</td>
+                                            <td><span class="badge badge-info">Confirmed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><a href="#" style="color: var(--primary-400);">ORD-003</a></td>
+                                            <td>Global Traders</td>
+                                            <td>25</td>
+                                            <td>$12,500</td>
+                                            <td><span class="badge badge-primary">Shipped</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><a href="#" style="color: var(--primary-400);">ORD-004</a></td>
+                                            <td>City Supplies</td>
+                                            <td>6</td>
+                                            <td>$1,900</td>
+                                            <td><span class="badge badge-success">Delivered</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div>
+                        <!-- Quick Actions -->
+                        <div class="card mb-6">
+                            <h3 class="card-title mb-4">Quick Actions</h3>
+                            <div class="flex flex-col gap-2">
+                                <button class="btn btn-primary" style="width: 100%; justify-content: flex-start;">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 4v16m8-8H4" />
+                                    </svg>
+                                    Log New Visit
+                                </button>
+                                <button class="btn btn-secondary" style="width: 100%; justify-content: flex-start;">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                                    </svg>
+                                    Create Order
+                                </button>
+                                <button class="btn btn-secondary" style="width: 100%; justify-content: flex-start;">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    Add Customer
+                                </button>
+                                <button class="btn btn-secondary" style="width: 100%; justify-content: flex-start;">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="18" height="18">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    Capture Photo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Target Progress -->
+                        <div class="card mb-6">
+                            <h3 class="card-title mb-4">Monthly Target</h3>
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span>Sales Progress</span>
+                                    <span class="font-semibold">$28,450 / $35,000</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: 81%;"></div>
+                                </div>
+                                <div class="text-sm text-muted mt-1">81% of target achieved</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span>Visit Target</span>
+                                    <span class="font-semibold">12 / 20</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar success" style="width: 60%;"></div>
+                                </div>
+                                <div class="text-sm text-muted mt-1">60% completed</div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span>New Customers</span>
+                                    <span class="font-semibold">3 / 5</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar warning" style="width: 60%;"></div>
+                                </div>
+                                <div class="text-sm text-muted mt-1">2 more to go!</div>
+                            </div>
+                        </div>
+
+                        <!-- Activity Feed -->
+                        <div class="card">
+                            <h3 class="card-title mb-4">Recent Activity</h3>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-time">10:45 AM</div>
+                                        <p class="text-sm">Completed visit at <strong>Acme Trading Co.</strong></p>
+                                        <p class="text-sm text-muted">Order placed: $4,500</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot" style="background: var(--accent-emerald);"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-time">9:30 AM</div>
+                                        <p class="text-sm">Payment received from <strong>Global Traders</strong></p>
+                                        <p class="text-sm text-muted">Amount: $12,500</p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot" style="background: var(--accent-amber);"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-time">Yesterday</div>
+                                        <p class="text-sm">New customer added: <strong>Metro Supplies</strong></p>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot" style="background: var(--accent-cyan);"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-time">Yesterday</div>
+                                        <p class="text-sm">Order ORD-003 shipped to <strong>Global Traders</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Action Button for Mobile -->
+    <div class="fab" onclick="alert('Quick action menu coming soon!')">
+        <svg class="fab-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.querySelector('.main-content');
+            sidebar.classList.toggle('sidebar-collapsed');
+            mainContent.classList.toggle('main-content-expanded');
+        }
+
+        // Handle mobile view
+        if (window.innerWidth < 768) {
+            document.getElementById('sidebar').classList.add('sidebar-collapsed');
+            document.querySelector('.main-content').classList.add('main-content-expanded');
+        }
+    </script>
+</body>
+
+</html>

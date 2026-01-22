@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Customer Service | TradeCRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">T</div>
+                <span class="sidebar-logo-text">TradeCRM</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard-customer-service.html" class="nav-item active">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5z" />
+                            </svg></span>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="customers.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg></span>
+                        <span>Customers</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Support</div>
+                    <a href="tickets.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg></span>
+                        <span>Tickets</span>
+                        <span class="nav-item-badge">8</span>
+                    </a>
+                    <a href="orders.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg></span>
+                        <span>Order Issues</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">EW</div>
+                    <div class="user-info">
+                        <div class="user-name">Emma Wilson</div>
+                        <div class="user-role">Customer Service</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="flex items-center gap-4">
+                    <button class="btn btn-ghost btn-icon" onclick="toggleSidebar()">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <h1 style="font-size: 1.25rem; font-weight: 600;">Support Dashboard</h1>
+                </div>
+                <div class="notification-bell">
+                    <button class="btn btn-ghost btn-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                    </button>
+                    <span class="notification-badge">8</span>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="grid grid-4 mb-6">
+                    <div class="stat-card">
+                        <div class="stat-icon warning"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                            </svg></div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Open Tickets</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg></div>
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">Resolved This Week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg></div>
+                        <div class="stat-value">2.4h</div>
+                        <div class="stat-label">Avg Response Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon primary"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                            </svg></div>
+                        <div class="stat-value">4.8</div>
+                        <div class="stat-label">CSAT Score</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Priority Tickets</h3>
+                            <a href="tickets.html" class="btn btn-sm btn-secondary">View All</a>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <div
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg); border-left: 3px solid var(--status-error);">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <span class="badge badge-danger">High</span>
+                                        <span class="font-medium ml-2">TKT-089</span>
+                                    </div>
+                                    <span class="text-xs text-muted">2h ago</span>
+                                </div>
+                                <div class="text-sm">Order not delivered - Global Traders</div>
+                                <button class="btn btn-sm btn-primary mt-2">Respond</button>
+                            </div>
+                            <div
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg); border-left: 3px solid var(--accent-amber);">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <span class="badge badge-warning">Medium</span>
+                                        <span class="font-medium ml-2">TKT-087</span>
+                                    </div>
+                                    <span class="text-xs text-muted">5h ago</span>
+                                </div>
+                                <div class="text-sm">Invoice discrepancy - City Supplies</div>
+                                <button class="btn btn-sm btn-primary mt-2">Respond</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Customer Lookup</h3>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Search by name, email, or phone...">
+                        </div>
+                        <div class="text-sm text-muted mb-2">Recent lookups</div>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center gap-3"
+                                style="padding: var(--space-2); background: var(--bg-tertiary); border-radius: var(--radius-md); cursor: pointer;">
+                                <div class="avatar avatar-sm">GT</div>
+                                <div>
+                                    <div class="font-medium text-sm">Global Traders</div>
+                                    <div class="text-xs text-muted">VIP • 3 open issues</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3"
+                                style="padding: var(--space-2); background: var(--bg-tertiary); border-radius: var(--radius-md); cursor: pointer;">
+                                <div class="avatar avatar-sm">BR</div>
+                                <div>
+                                    <div class="font-medium text-sm">Best Retail Ltd.</div>
+                                    <div class="text-xs text-muted">Retailer • 1 open issue</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>function toggleSidebar() { document.getElementById('sidebar').classList.toggle('sidebar-collapsed'); document.querySelector('.main-content').classList.toggle('main-content-expanded'); }</script>
+</body>
+
+</html>

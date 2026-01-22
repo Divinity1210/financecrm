@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | TradeCRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">T</div><span class="sidebar-logo-text">TradeCRM</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard-sales-manager.html" class="nav-item"><span class="nav-item-icon"><svg fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5z" />
+                            </svg></span><span>Dashboard</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Reports</div>
+                    <a href="reports.html" class="nav-item active"><span class="nav-item-icon"><svg fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg></span><span>Reports</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">SC</div>
+                    <div class="user-info">
+                        <div class="user-name">Sarah Chen</div>
+                        <div class="user-role">Sales Manager</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="flex items-center gap-4">
+                    <button class="btn btn-ghost btn-icon" onclick="toggleSidebar()"><svg fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg></button>
+                    <h1 style="font-size: 1.25rem; font-weight: 600;">Reports</h1>
+                </div>
+                <div class="flex gap-2">
+                    <select class="form-input form-select" style="width: auto;">
+                        <option>This Month</option>
+                        <option>Last Month</option>
+                        <option>This Quarter</option>
+                        <option>This Year</option>
+                    </select>
+                    <button class="btn btn-secondary"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            width="16" height="16">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg> Export PDF</button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Report Categories -->
+                <div class="grid grid-3 mb-6">
+                    <div class="card" style="text-align: center; cursor: pointer;">
+                        <div
+                            style="width: 64px; height: 64px; margin: 0 auto var(--space-4); background: rgba(99, 102, 241, 0.2); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="32" height="32"
+                                style="color: var(--primary-400);">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-1">Sales Reports</h4>
+                        <p class="text-sm text-muted">Revenue, orders, products</p>
+                    </div>
+
+                    <div class="card" style="text-align: center; cursor: pointer;">
+                        <div
+                            style="width: 64px; height: 64px; margin: 0 auto var(--space-4); background: rgba(16, 185, 129, 0.2); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="32" height="32"
+                                style="color: var(--accent-emerald);">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-1">Customer Reports</h4>
+                        <p class="text-sm text-muted">Segments, activity, retention</p>
+                    </div>
+
+                    <div class="card" style="text-align: center; cursor: pointer;">
+                        <div
+                            style="width: 64px; height: 64px; margin: 0 auto var(--space-4); background: rgba(34, 211, 238, 0.2); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="32" height="32"
+                                style="color: var(--accent-cyan);">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold mb-1">Activity Reports</h4>
+                        <p class="text-sm text-muted">Visits, calls, tasks</p>
+                    </div>
+                </div>
+
+                <!-- Sales Overview -->
+                <div class="card mb-6">
+                    <div class="card-header">
+                        <h3 class="card-title">Sales Overview - January 2026</h3>
+                    </div>
+                    <div class="grid grid-4 mb-6">
+                        <div
+                            style="padding: var(--space-4); background: var(--bg-tertiary); border-radius: var(--radius-lg); text-align: center;">
+                            <div class="text-2xl font-bold" style="color: var(--accent-emerald);">$185,240</div>
+                            <div class="text-sm text-muted">Total Revenue</div>
+                            <div class="text-xs" style="color: var(--accent-emerald);">+12.5% vs last month</div>
+                        </div>
+                        <div
+                            style="padding: var(--space-4); background: var(--bg-tertiary); border-radius: var(--radius-lg); text-align: center;">
+                            <div class="text-2xl font-bold">342</div>
+                            <div class="text-sm text-muted">Orders</div>
+                            <div class="text-xs" style="color: var(--accent-emerald);">+8.2% vs last month</div>
+                        </div>
+                        <div
+                            style="padding: var(--space-4); background: var(--bg-tertiary); border-radius: var(--radius-lg); text-align: center;">
+                            <div class="text-2xl font-bold">$542</div>
+                            <div class="text-sm text-muted">Avg Order Value</div>
+                            <div class="text-xs" style="color: var(--accent-emerald);">+4.1% vs last month</div>
+                        </div>
+                        <div
+                            style="padding: var(--space-4); background: var(--bg-tertiary); border-radius: var(--radius-lg); text-align: center;">
+                            <div class="text-2xl font-bold">156</div>
+                            <div class="text-sm text-muted">Active Customers</div>
+                            <div class="text-xs" style="color: var(--accent-emerald);">+15 new this month</div>
+                        </div>
+                    </div>
+
+                    <!-- Chart Placeholder -->
+                    <div class="chart-container" style="box-shadow: none; border: 1px solid var(--border-default);">
+                        <div class="chart-header">
+                            <h4>Revenue Trend</h4>
+                        </div>
+                        <div class="chart-placeholder" style="height: 200px;">
+                            <div class="chart-bar" style="height: 45%;"></div>
+                            <div class="chart-bar" style="height: 55%;"></div>
+                            <div class="chart-bar" style="height: 42%;"></div>
+                            <div class="chart-bar" style="height: 68%;"></div>
+                            <div class="chart-bar" style="height: 52%;"></div>
+                            <div class="chart-bar" style="height: 75%;"></div>
+                            <div class="chart-bar" style="height: 80%;"></div>
+                            <div class="chart-bar" style="height: 62%;"></div>
+                            <div class="chart-bar" style="height: 90%;"></div>
+                            <div class="chart-bar" style="height: 72%;"></div>
+                            <div class="chart-bar" style="height: 85%;"></div>
+                            <div class="chart-bar" style="height: 95%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Performance -->
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Sales Rep Performance</h3>
+                        </div>
+                        <div class="table-container" style="background: transparent; border: none;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Rep</th>
+                                        <th>Revenue</th>
+                                        <th>Orders</th>
+                                        <th>Target %</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="flex items-center gap-2">
+                                                <div class="avatar avatar-sm">MK</div>Michael Kim
+                                            </div>
+                                        </td>
+                                        <td>$32,100</td>
+                                        <td>58</td>
+                                        <td><span style="color: var(--accent-emerald);">92%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="flex items-center gap-2">
+                                                <div class="avatar avatar-sm">AJ</div>Alex Johnson
+                                            </div>
+                                        </td>
+                                        <td>$28,450</td>
+                                        <td>52</td>
+                                        <td><span style="color: var(--accent-emerald);">81%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="flex items-center gap-2">
+                                                <div class="avatar avatar-sm">TN</div>Tom Nguyen
+                                            </div>
+                                        </td>
+                                        <td>$25,800</td>
+                                        <td>48</td>
+                                        <td><span style="color: var(--accent-emerald);">74%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="flex items-center gap-2">
+                                                <div class="avatar avatar-sm">RP</div>Rachel Patel
+                                            </div>
+                                        </td>
+                                        <td>$18,750</td>
+                                        <td>35</td>
+                                        <td><span style="color: var(--accent-amber);">54%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Top Products</h3>
+                        </div>
+                        <div class="table-container" style="background: transparent; border: none;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Units</th>
+                                        <th>Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Wireless Headphones</td>
+                                        <td>245</td>
+                                        <td>$22,048</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bluetooth Speaker</td>
+                                        <td>180</td>
+                                        <td>$23,398</td>
+                                    </tr>
+                                    <tr>
+                                        <td>USB-C Hub 7-in-1</td>
+                                        <td>156</td>
+                                        <td>$7,174</td>
+                                    </tr>
+                                    <tr>
+                                        <td>LED Desk Lamp</td>
+                                        <td>120</td>
+                                        <td>$7,199</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>function toggleSidebar() { document.getElementById('sidebar').classList.toggle('sidebar-collapsed'); document.querySelector('.main-content').classList.toggle('main-content-expanded'); }</script>
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin | TradeCRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">T</div>
+                <span class="sidebar-logo-text">TradeCRM</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard-admin.html" class="nav-item active">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5z" />
+                            </svg></span>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <a href="admin-users.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg></span>
+                        <span>Users</span>
+                    </a>
+                    <a href="admin-roles.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg></span>
+                        <span>Roles & Permissions</span>
+                    </a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">System</div>
+                    <a href="admin-integrations.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                            </svg></span>
+                        <span>Integrations</span>
+                    </a>
+                    <a href="admin-audit.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg></span>
+                        <span>Audit Log</span>
+                    </a>
+                    <a href="admin-settings.html" class="nav-item">
+                        <span class="nav-item-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg></span>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">JB</div>
+                    <div class="user-info">
+                        <div class="user-name">James Brown</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="flex items-center gap-4">
+                    <button class="btn btn-ghost btn-icon" onclick="toggleSidebar()">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <h1 style="font-size: 1.25rem; font-weight: 600;">Admin Dashboard</h1>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div class="grid grid-4 mb-6">
+                    <div class="stat-card">
+                        <div class="stat-icon primary"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg></div>
+                        <div class="stat-value">28</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg></div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Active Now</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon info"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                            </svg></div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Integrations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg></div>
+                        <div class="stat-value">2</div>
+                        <div class="stat-label">Alerts</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2 mb-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Users by Role</h3>
+                            <a href="admin-users.html" class="btn btn-sm btn-primary">Add User</a>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <span>Sales Representatives</span>
+                                <span class="badge badge-primary">12</span>
+                            </div>
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <span>Sales Managers</span>
+                                <span class="badge badge-info">4</span>
+                            </div>
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <span>Accountants</span>
+                                <span class="badge badge-success">3</span>
+                            </div>
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <span>Customer Service</span>
+                                <span class="badge badge-warning">5</span>
+                            </div>
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <span>Marketing</span>
+                                <span class="badge badge-info">2</span>
+                            </div>
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <span>Administrators</span>
+                                <span class="badge badge-danger">2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Integration Status</h3>
+                            <a href="admin-integrations.html" class="btn btn-sm btn-secondary">Manage</a>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        style="width: 32px; height: 32px; background: #4285F4; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px;">
+                                        G</div>
+                                    <span>SendGrid (Email)</span>
+                                </div>
+                                <span class="badge badge-success">Connected</span>
+                            </div>
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        style="width: 32px; height: 32px; background: #F22F46; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px;">
+                                        T</div>
+                                    <span>Twilio (SMS)</span>
+                                </div>
+                                <span class="badge badge-success">Connected</span>
+                            </div>
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        style="width: 32px; height: 32px; background: #25D366; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px;">
+                                        W</div>
+                                    <span>WhatsApp Business</span>
+                                </div>
+                                <span class="badge badge-success">Connected</span>
+                            </div>
+                            <div class="flex items-center justify-between"
+                                style="padding: var(--space-3); background: var(--bg-tertiary); border-radius: var(--radius-lg);">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        style="width: 32px; height: 32px; background: #635BFF; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px;">
+                                        S</div>
+                                    <span>Stripe (Payments)</span>
+                                </div>
+                                <span class="badge badge-warning">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Audit Log</h3>
+                        <a href="admin-audit.html" class="btn btn-sm btn-secondary">View All</a>
+                    </div>
+                    <div class="table-container" style="background: transparent; border: none;">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-muted text-sm">10 min ago</td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm">SC</div>Sarah Chen
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-info">Update</span></td>
+                                    <td class="text-sm">Modified discount settings</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted text-sm">1 hour ago</td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm">AJ</div>Alex Johnson
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-success">Create</span></td>
+                                    <td class="text-sm">Added new customer: Metro Supplies</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted text-sm">2 hours ago</td>
+                                    <td>
+                                        <div class="flex items-center gap-2">
+                                            <div class="avatar avatar-sm">JB</div>James Brown
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-warning">Permission</span></td>
+                                    <td class="text-sm">Updated role permissions for Sales Manager</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>function toggleSidebar() { document.getElementById('sidebar').classList.toggle('sidebar-collapsed'); document.querySelector('.main-content').classList.toggle('main-content-expanded'); }</script>
+</body>
+
+</html>

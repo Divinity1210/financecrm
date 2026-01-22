@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - TradeCRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .register-container {
+            max-width: 520px;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--text-muted);
+        }
+
+        .step.active {
+            color: var(--primary-400);
+        }
+
+        .step.completed {
+            color: var(--accent-emerald);
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .step.active .step-number {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: var(--accent-emerald);
+            color: white;
+        }
+
+        .step-line {
+            width: 40px;
+            height: 2px;
+            background: var(--border-default);
+        }
+
+        .step-line.completed {
+            background: var(--accent-emerald);
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+
+        @media (max-width: 480px) {
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .role-card {
+            padding: var(--space-5);
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+
+        .role-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-elevated);
+        }
+
+        .role-card.selected {
+            border-color: var(--primary-500);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .role-card input {
+            display: none;
+        }
+
+        .role-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto var(--space-4);
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-card.selected .role-icon {
+            background: var(--gradient-primary);
+        }
+
+        .role-icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--text-secondary);
+        }
+
+        .role-card.selected .role-icon svg {
+            color: white;
+        }
+
+        .role-title {
+            font-weight: 600;
+            margin-bottom: var(--space-2);
+        }
+
+        .role-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .password-requirements {
+            margin-top: var(--space-2);
+            font-size: 0.75rem;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--text-muted);
+            margin-bottom: var(--space-1);
+        }
+
+        .requirement.valid {
+            color: var(--accent-emerald);
+        }
+
+        .requirement svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-page">
+        <div class="login-form-section" style="width: 100%; max-width: none;">
+            <div class="login-container register-container">
+                <div class="login-card">
+                    <div class="login-logo">
+                        <div class="login-logo-icon">T</div>
+                        <h2 class="login-title">Create your account</h2>
+                        <p class="login-subtitle">Get started with TradeCRM in minutes</p>
+                    </div>
+
+                    <!-- Step Indicator -->
+                    <div class="step-indicator">
+                        <div class="step active" id="step1Indicator">
+                            <span class="step-number">1</span>
+                            <span class="text-sm">Role</span>
+                        </div>
+                        <div class="step-line" id="stepLine"></div>
+                        <div class="step" id="step2Indicator">
+                            <span class="step-number">2</span>
+                            <span class="text-sm">Details</span>
+                        </div>
+                    </div>
+
+                    <form id="registerForm">
+                        <!-- Step 1: Select Role -->
+                        <div class="step-content active" id="step1">
+                            <h3 style="margin-bottom: var(--space-2);">Select your role</h3>
+                            <p class="text-secondary text-sm" style="margin-bottom: var(--space-6);">Choose the role
+                                that best describes your work</p>
+
+                            <div class="role-grid">
+                                <label class="role-card" onclick="selectRole(this)">
+                                    <input type="radio" name="role" value="sales_rep">
+                                    <div class="role-icon">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                    </div>
+                                    <div class="role-title">Sales Rep</div>
+                                    <div class="role-desc">Field sales, visit logging, order capture</div>
+                                </label>
+
+                                <label class="role-card" onclick="selectRole(this)">
+                                    <input type="radio" name="role" value="sales_manager">
+                                    <div class="role-icon">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                        </svg>
+                                    </div>
+                                    <div class="role-title">Sales Manager</div>
+                                    <div class="role-desc">Team oversight, approvals, reports</div>
+                                </label>
+
+                                <label class="role-card" onclick="selectRole(this)">
+                                    <input type="radio" name="role" value="accountant">
+                                    <div class="role-icon">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <div class="role-title">Accountant</div>
+                                    <div class="role-desc">Payments, invoices, reconciliation</div>
+                                </label>
+
+                                <label class="role-card" onclick="selectRole(this)">
+                                    <input type="radio" name="role" value="customer_service">
+                                    <div class="role-icon">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                                        </svg>
+                                    </div>
+                                    <div class="role-title">Customer Service</div>
+                                    <div class="role-desc">Support, follow-ups, complaints</div>
+                                </label>
+
+                                <label class="role-card" onclick="selectRole(this)">
+                                    <input type="radio" name="role" value="marketing">
+                                    <div class="role-icon">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                                        </svg>
+                                    </div>
+                                    <div class="role-title">Marketing</div>
+                                    <div class="role-desc">Campaigns, segments, analytics</div>
+                                </label>
+
+                                <label class="role-card" onclick="selectRole(this)">
+                                    <input type="radio" name="role" value="admin">
+                                    <div class="role-icon">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                    </div>
+                                    <div class="role-title">Administrator</div>
+                                    <div class="role-desc">Settings, users, integrations</div>
+                                </label>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-lg" style="width: 100%;"
+                                onclick="nextStep()" id="nextBtn" disabled>
+                                Continue
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Account Details -->
+                        <div class="step-content" id="step2">
+                            <h3 style="margin-bottom: var(--space-2);">Your information</h3>
+                            <p class="text-secondary text-sm" style="margin-bottom: var(--space-6);">We'll use this to
+                                set up your account</p>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="firstName">First Name</label>
+                                    <input type="text" id="firstName" class="form-input" placeholder="John" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" class="form-input" placeholder="Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="companyName">Company Name</label>
+                                <input type="text" id="companyName" class="form-input" placeholder="Acme Trading Co.">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="regEmail">Email Address</label>
+                                <input type="email" id="regEmail" class="form-input" placeholder="john@acme.com"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 123-4567">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="regPassword">Password</label>
+                                <input type="password" id="regPassword" class="form-input"
+                                    placeholder="Create a strong password" required oninput="checkPassword()">
+                                <div class="password-requirements">
+                                    <div class="requirement" id="reqLength">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                        <span>At least 8 characters</span>
+                                    </div>
+                                    <div class="requirement" id="reqUpper">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                        <span>One uppercase letter</span>
+                                    </div>
+                                    <div class="requirement" id="reqNumber">
+                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M5 13l4 4L19 7" />
+                                        </svg>
+                                        <span>One number</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-checkbox">
+                                    <input type="checkbox" id="terms" required>
+                                    <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy
+                                            Policy</a></span>
+                                </label>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <button type="button" class="btn btn-secondary btn-lg flex-1" onclick="prevStep()">
+                                    Back
+                                </button>
+                                <button type="submit" class="btn btn-primary btn-lg flex-1">
+                                    Create Account
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <p
+                        style="text-align: center; margin-top: var(--space-6); color: var(--text-secondary); font-size: 0.875rem;">
+                        Already have an account? <a href="login.html">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedRole = null;
+
+        function selectRole(card) {
+            // Remove selection from all cards
+            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+            // Add selection to clicked card
+            card.classList.add('selected');
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+            selectedRole = card.querySelector('input').value;
+        }
+
+        function nextStep() {
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+            document.getElementById('step1Indicator').classList.remove('active');
+            document.getElementById('step1Indicator').classList.add('completed');
+            document.getElementById('step2Indicator').classList.add('active');
+            document.getElementById('stepLine').classList.add('completed');
+        }
+
+        function prevStep() {
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step1').classList.add('active');
+            document.getElementById('step1Indicator').classList.add('active');
+            document.getElementById('step1Indicator').classList.remove('completed');
+            document.getElementById('step2Indicator').classList.remove('active');
+            document.getElementById('stepLine').classList.remove('completed');
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('regPassword').value;
+
+            // Check length
+            const reqLength = document.getElementById('reqLength');
+            if (password.length >= 8) {
+                reqLength.classList.add('valid');
+            } else {
+                reqLength.classList.remove('valid');
+            }
+
+            // Check uppercase
+            const reqUpper = document.getElementById('reqUpper');
+            if (/[A-Z]/.test(password)) {
+                reqUpper.classList.add('valid');
+            } else {
+                reqUpper.classList.remove('valid');
+            }
+
+            // Check number
+            const reqNumber = document.getElementById('reqNumber');
+            if (/[0-9]/.test(password)) {
+                reqNumber.classList.add('valid');
+            } else {
+                reqNumber.classList.remove('valid');
+            }
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            // Redirect based on role
+            const rolePages = {
+                'sales_rep': 'dashboard-sales-rep.html',
+                'sales_manager': 'dashboard-sales-manager.html',
+                'accountant': 'dashboard-accountant.html',
+                'customer_service': 'dashboard-customer-service.html',
+                'marketing': 'dashboard-marketing.html',
+                'admin': 'dashboard-admin.html'
+            };
+            window.location.href = rolePages[selectedRole] || 'dashboard-sales-rep.html';
+        });
+    </script>
+</body>
+
+</html>
