@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory | TradeCRM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .inventory-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+
+        @media (max-width: 1200px) {
+            .inventory-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .inventory-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .summary-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .summary-card.total::before {
+            background: linear-gradient(180deg, var(--primary-400), var(--primary-600));
+        }
+
+        .summary-card.in-stock::before {
+            background: linear-gradient(180deg, var(--status-success), #059669);
+        }
+
+        .summary-card.low-stock::before {
+            background: linear-gradient(180deg, var(--accent-amber), #d97706);
+        }
+
+        .summary-card.out-of-stock::before {
+            background: linear-gradient(180deg, var(--status-error), #dc2626);
+        }
+
+        .summary-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-3);
+        }
+
+        .summary-card.total .summary-icon {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            color: var(--primary-400);
+        }
+
+        .summary-card.in-stock .summary-icon {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--status-success);
+        }
+
+        .summary-card.low-stock .summary-icon {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+
+        .summary-card.out-of-stock .summary-icon {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--status-error);
+        }
+
+        .summary-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+
+        .summary-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .summary-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            margin-top: var(--space-2);
+            padding: 4px 8px;
+            border-radius: var(--radius-full);
+        }
+
+        .summary-change.positive {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--status-success);
+        }
+
+        .summary-change.negative {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--status-error);
+        }
+
+        .warehouse-tabs {
+            display: flex;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: var(--space-3);
+        }
+
+        .warehouse-tab {
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-lg);
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .warehouse-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .warehouse-tab.active {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+        }
+
+        .stock-level-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .stock-level-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 0.3s ease;
+        }
+
+        .stock-level-fill.high {
+            background: linear-gradient(90deg, var(--status-success), #34d399);
+        }
+
+        .stock-level-fill.medium {
+            background: linear-gradient(90deg, var(--accent-amber), #fbbf24);
+        }
+
+        .stock-level-fill.low {
+            background: linear-gradient(90deg, var(--status-error), #f87171);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-500);
+            border-color: var(--primary-500);
+            color: white;
+        }
+
+        .action-btn.restock:hover {
+            background: var(--status-success);
+            border-color: var(--status-success);
+        }
+
+        .action-btn.transfer:hover {
+            background: var(--accent-amber);
+            border-color: var(--accent-amber);
+        }
+
+        .movement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .movement-badge.inbound {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--status-success);
+        }
+
+        .movement-badge.outbound {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--status-error);
+        }
+
+        .movement-badge.transfer {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+
+        .recent-movements {
+            margin-top: var(--space-6);
+        }
+
+        .movement-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .movement-item:last-child {
+            border-bottom: none;
+        }
+
+        .movement-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .movement-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .movement-icon.inbound {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--status-success);
+        }
+
+        .movement-icon.outbound {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--status-error);
+        }
+
+        .movement-icon.transfer {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+
+        .alert-card {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-4);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .alert-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--status-error);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">T</div><span class="sidebar-logo-text">TradeCRM</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard-sales-rep.html" class="nav-item"><span class="nav-item-icon"><svg fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5z" />
+                            </svg></span><span>Dashboard</span></a>
+                    <a href="customers.html" class="nav-item"><span class="nav-item-icon"><svg fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7" />
+                            </svg></span><span>Customers</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Sales</div>
+                    <a href="orders.html" class="nav-item"><span class="nav-item-icon"><svg fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg></span><span>Orders</span></a>
+                    <a href="products.html" class="nav-item"><span class="nav-item-icon"><svg fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg></span><span>Products</span></a>
+                    <a href="inventory.html" class="nav-item active"><span class="nav-item-icon"><svg fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg></span><span>Inventory</span></a>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Marketing</div>
+                    <a href="campaigns.html" class="nav-item"><span class="nav-item-icon"><svg fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                            </svg></span><span>Campaigns</span></a>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">MR</div>
+                    <div class="user-info">
+                        <div class="user-name">Mike Reynolds</div>
+                        <div class="user-role">Inventory Manager</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <div class="flex items-center gap-4">
+                    <button class="btn btn-ghost btn-icon" onclick="toggleSidebar()"><svg fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg></button>
+                    <h1 style="font-size: 1.25rem; font-weight: 600;">Inventory Management</h1>
+                </div>
+                <div class="flex gap-2">
+                    <button class="btn btn-secondary"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            width="18" height="18">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                        </svg> Import</button>
+                    <button class="btn btn-primary"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            width="18" height="18">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg> Add Stock</button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <!-- Inventory Summary Cards -->
+                <div class="inventory-summary">
+                    <div class="summary-card total">
+                        <div class="summary-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                            </svg>
+                        </div>
+                        <div class="summary-value">12,847</div>
+                        <div class="summary-label">Total SKUs</div>
+                        <span class="summary-change positive">↑ 124 this month</span>
+                    </div>
+                    <div class="summary-card in-stock">
+                        <div class="summary-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="summary-value">11,234</div>
+                        <div class="summary-label">In Stock</div>
+                        <span class="summary-change positive">87.4% of total</span>
+                    </div>
+                    <div class="summary-card low-stock">
+                        <div class="summary-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <div class="summary-value">1,245</div>
+                        <div class="summary-label">Low Stock</div>
+                        <span class="summary-change negative">↑ 56 items</span>
+                    </div>
+                    <div class="summary-card out-of-stock">
+                        <div class="summary-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="summary-value">368</div>
+                        <div class="summary-label">Out of Stock</div>
+                        <span class="summary-change negative">2.9% of total</span>
+                    </div>
+                </div>
+
+                <!-- Low Stock Alert -->
+                <div class="alert-card">
+                    <div class="alert-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-semibold" style="color: var(--status-error);">Critical Stock Alert</div>
+                        <div class="text-sm text-muted">15 items need immediate reordering. 3 items have been out of
+                            stock for more than 7 days.</div>
+                    </div>
+                    <button class="btn btn-secondary" style="margin-left: auto;">View Items</button>
+                </div>
+
+                <!-- Warehouse Tabs -->
+                <div class="warehouse-tabs">
+                    <button class="warehouse-tab active">All Warehouses</button>
+                    <button class="warehouse-tab">Main Warehouse</button>
+                    <button class="warehouse-tab">East Distribution</button>
+                    <button class="warehouse-tab">West Coast Hub</button>
+                    <button class="warehouse-tab">Retail Store</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-bar">
+                    <div class="search-box" style="flex: 1; max-width: 300px;">
+                        <span class="search-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                                height="20">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg></span>
+                        <input type="text" class="form-input" placeholder="Search inventory...">
+                    </div>
+                    <select class="form-input form-select" style="width: auto;">
+                        <option>All Categories</option>
+                        <option>Electronics</option>
+                        <option>Accessories</option>
+                        <option>Home Goods</option>
+                        <option>Office Supplies</option>
+                    </select>
+                    <select class="form-input form-select" style="width: auto;">
+                        <option>All Stock Levels</option>
+                        <option>In Stock</option>
+                        <option>Low Stock</option>
+                        <option>Out of Stock</option>
+                    </select>
+                    <select class="form-input form-select" style="width: auto;">
+                        <option>Sort: Stock Level</option>
+                        <option>Sort: Name A-Z</option>
+                        <option>Sort: Name Z-A</option>
+                        <option>Sort: Last Updated</option>
+                    </select>
+                </div>
+
+                <!-- Inventory Table -->
+                <div class="card" style="margin-top: var(--space-4); padding: 0; overflow: hidden;">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>SKU</th>
+                                <th>Category</th>
+                                <th>Warehouse</th>
+                                <th>Stock Level</th>
+                                <th>Quantity</th>
+                                <th>Reorder Point</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            style="width: 40px; height: 40px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)); display: flex; align-items: center; justify-content: center;">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                                                height="20" class="text-muted">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                            </svg>
+                                        </div>
+                                        <span class="font-medium">Wireless Headphones Pro</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted">WHP-001</td>
+                                <td><span class="tag">Electronics</span></td>
+                                <td>Main Warehouse</td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <div class="stock-level-bar">
+                                            <div class="stock-level-fill high" style="width: 85%;"></div>
+                                        </div>
+                                        <span class="text-xs text-muted">85%</span>
+                                    </div>
+                                </td>
+                                <td class="font-medium">342</td>
+                                <td class="text-muted">50</td>
+                                <td><span class="badge badge-success">In Stock</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn restock" title="Restock">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 4v16m8-8H4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn transfer" title="Transfer">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn" title="View Details">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            style="width: 40px; height: 40px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)); display: flex; align-items: center; justify-content: center;">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                                                height="20" class="text-muted">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                            </svg>
+                                        </div>
+                                        <span class="font-medium">USB-C Hub 7-in-1</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted">UCH-007</td>
+                                <td><span class="tag">Electronics</span></td>
+                                <td>East Distribution</td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <div class="stock-level-bar">
+                                            <div class="stock-level-fill medium" style="width: 25%;"></div>
+                                        </div>
+                                        <span class="text-xs" style="color: var(--accent-amber);">25%</span>
+                                    </div>
+                                </td>
+                                <td class="font-medium" style="color: var(--accent-amber);">18</td>
+                                <td class="text-muted">40</td>
+                                <td><span class="badge badge-warning">Low Stock</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn restock" title="Restock">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 4v16m8-8H4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn transfer" title="Transfer">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn" title="View Details">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            style="width: 40px; height: 40px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)); display: flex; align-items: center; justify-content: center;">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                                                height="20" class="text-muted">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                            </svg>
+                                        </div>
+                                        <span class="font-medium">Bluetooth Speaker XL</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted">BSX-045</td>
+                                <td><span class="tag">Electronics</span></td>
+                                <td>West Coast Hub</td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <div class="stock-level-bar">
+                                            <div class="stock-level-fill low" style="width: 0%;"></div>
+                                        </div>
+                                        <span class="text-xs" style="color: var(--status-error);">0%</span>
+                                    </div>
+                                </td>
+                                <td class="font-medium" style="color: var(--status-error);">0</td>
+                                <td class="text-muted">100</td>
+                                <td><span class="badge badge-danger">Out of Stock</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn restock" title="Restock">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 4v16m8-8H4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn transfer" title="Transfer">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn" title="View Details">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            style="width: 40px; height: 40px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)); display: flex; align-items: center; justify-content: center;">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                                                height="20" class="text-muted">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                            </svg>
+                                        </div>
+                                        <span class="font-medium">Ergonomic Desk Chair</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted">EDC-201</td>
+                                <td><span class="tag">Office</span></td>
+                                <td>Main Warehouse</td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <div class="stock-level-bar">
+                                            <div class="stock-level-fill high" style="width: 72%;"></div>
+                                        </div>
+                                        <span class="text-xs text-muted">72%</span>
+                                    </div>
+                                </td>
+                                <td class="font-medium">156</td>
+                                <td class="text-muted">30</td>
+                                <td><span class="badge badge-success">In Stock</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn restock" title="Restock">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 4v16m8-8H4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn transfer" title="Transfer">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn" title="View Details">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            style="width: 40px; height: 40px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary)); display: flex; align-items: center; justify-content: center;">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20"
+                                                height="20" class="text-muted">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                                            </svg>
+                                        </div>
+                                        <span class="font-medium">LED Monitor 27"</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted">LM-270</td>
+                                <td><span class="tag">Electronics</span></td>
+                                <td>East Distribution</td>
+                                <td>
+                                    <div class="flex items-center gap-2">
+                                        <div class="stock-level-bar">
+                                            <div class="stock-level-fill medium" style="width: 35%;"></div>
+                                        </div>
+                                        <span class="text-xs" style="color: var(--accent-amber);">35%</span>
+                                    </div>
+                                </td>
+                                <td class="font-medium" style="color: var(--accent-amber);">24</td>
+                                <td class="text-muted">25</td>
+                                <td><span class="badge badge-warning">Low Stock</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="action-btn restock" title="Restock">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 4v16m8-8H4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn transfer" title="Transfer">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                            </svg>
+                                        </button>
+                                        <button class="action-btn" title="View Details">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="16"
+                                                height="16">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination" style="margin-top: var(--space-6);">
+                    <div class="pagination-info">Showing 1 to 5 of 368 items</div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn">←</button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">...</button>
+                        <button class="pagination-btn">74</button>
+                        <button class="pagination-btn">→</button>
+                    </div>
+                </div>
+
+                <!-- Recent Stock Movements -->
+                <div class="recent-movements">
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-semibold">Recent Stock Movements</h3>
+                            <button class="btn btn-ghost btn-sm">View All</button>
+                        </div>
+                        <div class="movement-item">
+                            <div class="movement-info">
+                                <div class="movement-icon inbound">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Received: Wireless Headphones Pro</div>
+                                    <div class="text-sm text-muted">Main Warehouse • 500 units • PO-2024-1847</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="movement-badge inbound">+ 500</span>
+                                <span class="text-sm text-muted">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="movement-item">
+                            <div class="movement-info">
+                                <div class="movement-icon outbound">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Shipped: USB-C Hub 7-in-1</div>
+                                    <div class="text-sm text-muted">East Distribution • 45 units • ORD-89234</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="movement-badge outbound">- 45</span>
+                                <span class="text-sm text-muted">4 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="movement-item">
+                            <div class="movement-info">
+                                <div class="movement-icon transfer">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Transfer: LED Monitor 27"</div>
+                                    <div class="text-sm text-muted">Main Warehouse → East Distribution • 30 units</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="movement-badge transfer">Transfer</span>
+                                <span class="text-sm text-muted">Yesterday</span>
+                            </div>
+                        </div>
+                        <div class="movement-item">
+                            <div class="movement-info">
+                                <div class="movement-icon inbound">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium">Received: Ergonomic Desk Chair</div>
+                                    <div class="text-sm text-muted">Main Warehouse • 200 units • PO-2024-1842</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="movement-badge inbound">+ 200</span>
+                                <span class="text-sm text-muted">Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>function toggleSidebar() { document.getElementById('sidebar').classList.toggle('sidebar-collapsed'); document.querySelector('.main-content').classList.toggle('main-content-expanded'); }</script>
+</body>
+
+</html>
